@@ -1,15 +1,15 @@
 # 2. Modificadores de acceso
 
-## 📚 Introducción
+## Introducción
 
 Dart no tiene modificadores de acceso tradicionales (`public`, `private`, `protected`), pero usa el guion bajo `_` para indicar miembros privados a la librería.
 
-## 📝 Explicación
+## Explicación
 
 - Un miembro que comienza con `_` solo es accesible dentro de la misma librería.
 - No existe el concepto de `protected`.
 
-## 💻 Ejemplo práctico
+## Ejemplo práctico
 
 ```dart
 class Cuenta {
@@ -35,7 +35,7 @@ class Usuario {
 }
 ```
 
-## 🏋️‍♂️ Ejercicios propuestos
+## ‍ Ejercicios propuestos
 
 1. Crea una clase con un atributo privado y un getter público.
 2. Implementa un método que solo permita modificar un atributo si se cumple una condición.
@@ -59,12 +59,60 @@ class Caja {
 }
 ```
 
-## ✅ Buenas prácticas
+## Modificadores de clase (Dart 3.0+)
+
+Dart 3 introduce modificadores de clase que controlan cómo una clase puede ser extendida, implementada o instanciada desde fuera de su librería.
+
+| Modificador   | Descripción                                                               |
+|---------------|---------------------------------------------------------------------------|
+| `base`        | Solo puede extenderse, no implementarse directamente fuera de la librería |
+| `final`       | No puede extenderse ni implementarse fuera de la librería                 |
+| `interface`   | Solo puede implementarse, no extenderse fuera de la librería              |
+| `sealed`      | No puede extenderse ni implementarse; habilita exhaustividad en `switch`  |
+| `mixin class` | Puede usarse como mixin o como clase base                                 |
+
+```dart
+// base: se puede extender pero no implementar externamente
+base class Forma {
+  double area() => 0;
+}
+
+// final: no se puede extender ni implementar externamente
+final class Inmutable {
+  final int valor;
+  const Inmutable(this.valor);
+}
+
+// interface: solo se puede implementar, no extender
+interface class Servicio {
+  void procesar();
+}
+
+// sealed: para union types / ADTs exhaustivos
+sealed class Resultado {}
+class Exito extends Resultado { final String datos; Exito(this.datos); }
+class Error extends Resultado { final String mensaje; Error(this.mensaje); }
+
+void manejar(Resultado r) {
+  switch (r) {
+    case Exito(:var datos):
+      print('Datos: $datos');
+    case Error(:var mensaje):
+      print('Error: $mensaje');
+    // No hace falta default: el compilador sabe que son todos los casos
+  }
+}
+```
+
+## Buenas prácticas
 
 - Usa el guion bajo para proteger datos sensibles.
 - Expón solo lo necesario mediante getters/setters.
+- Usa `final` o `sealed` en clases que no deben ser extendidas externamente.
+- Prefiere `interface` sobre clases abstractas cuando solo defines contratos.
 
-## ⚠️ Errores comunes
+## Errores comunes
 
 - Acceder a miembros privados desde fuera de la librería.
 - No documentar el acceso restringido.
+- Olvidar que `sealed` requiere que todas las subclases estén en la misma librería.

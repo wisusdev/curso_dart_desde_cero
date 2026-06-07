@@ -1,15 +1,15 @@
 # 10. Generadores (sync* y async*)
 
-## 📚 Introducción
+## Introducción
 
 Los generadores permiten crear funciones que producen una secuencia de valores usando `yield` o `yield*`. Dart soporta generadores síncronos (`sync*`) y asíncronos (`async*`).
 
-## 📝 Explicación
+## Explicación
 
 - `sync*` retorna un `Iterable`, `async*` retorna un `Stream`.
 - Usa `yield` para devolver valores uno a uno.
 
-## 💻 Ejemplo práctico: generador síncrono
+## Ejemplo práctico: generador síncrono
 
 ```dart
 Iterable<int> contarHasta(int n) sync* {
@@ -42,7 +42,7 @@ void main() async {
 }
 ```
 
-## 🏋️‍♂️ Ejercicios propuestos
+## ‍ Ejercicios propuestos
 
 1. Crea un generador síncrono que devuelva los primeros n números pares.
 2. Crea un generador asíncrono que emita letras de una palabra con retardo.
@@ -66,12 +66,12 @@ Stream<String> letras(String palabra) async* {
 }
 ```
 
-## ✅ Buenas prácticas
+## Buenas prácticas
 
 - Usa generadores para secuencias grandes o indefinidas.
 - Prefiere `async*` para flujos asíncronos.
 
-## ⚠️ Errores comunes
+## Errores comunes
 
 - No cerrar streams generados por `async*`.
 - Usar generadores para colecciones pequeñas innecesariamente.

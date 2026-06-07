@@ -1,17 +1,17 @@
 # 6. Seguridad en aplicaciones con Flutter/Dart
 
-## 📚 Introducción
+## Introducción
 
 La seguridad en aplicaciones móviles y web con Flutter/Dart requiere medidas adicionales para proteger datos y usuarios.
 
-## 📝 Explicación
+## Explicación
 
 - Usa almacenamiento seguro para credenciales (ej. flutter_secure_storage).
 - Implementa autenticación y autorización robustas.
 - Protege la comunicación con HTTPS y certificados válidos.
 - Minimiza los permisos solicitados en apps móviles.
 
-## 💻 Ejemplo práctico
+## Ejemplo práctico
 
 ```dart
 // Uso de flutter_secure_storage
@@ -36,7 +36,7 @@ void main() async {
 }
 ```
 
-## 🏋️‍♂️ Ejercicios propuestos
+## ‍ Ejercicios propuestos
 
 1. Guarda y recupera un dato sensible usando flutter_secure_storage.
 2. Implementa una función de autenticación básica.
@@ -54,12 +54,12 @@ String? clave = await storage.read(key: 'clave');
 Future<bool> login(String user, String pass) async => user == 'user' && pass == 'pass';
 ```
 
-## ✅ Buenas prácticas
+## Buenas prácticas
 
 - Usa almacenamiento seguro para datos sensibles.
 - Limita los permisos y expón solo lo necesario.
 
-## ⚠️ Errores comunes
+## Errores comunes
 
 - Almacenar tokens o contraseñas en texto plano.
 - No validar la autenticidad del backend.

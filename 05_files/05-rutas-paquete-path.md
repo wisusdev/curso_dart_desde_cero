@@ -1,15 +1,15 @@
 # 5. Trabajo con rutas y el paquete path
 
-## 📚 Introducción
+## Introducción
 
 El paquete `path` facilita la manipulación de rutas de archivos y directorios de forma multiplataforma.
 
-## 📝 Explicación
+## Explicación
 
 - Importa el paquete: `import 'package:path/path.dart' as p;`
 - Métodos útiles: `join`, `basename`, `dirname`, `extension`, `normalize`.
 
-## 💻 Ejemplo práctico
+## Ejemplo práctico
 
 ```dart
 import 'package:path/path.dart' as p;
@@ -33,7 +33,7 @@ void main() {
 }
 ```
 
-## 🏋️‍♂️ Ejercicios propuestos
+## ‍ Ejercicios propuestos
 
 1. Une varias carpetas y un archivo en una sola ruta.
 2. Obtén la extensión de un archivo dado su nombre.
@@ -50,12 +50,12 @@ var archivo = 'foto.png';
 print(p.extension(archivo));
 ```
 
-## ✅ Buenas prácticas
+## Buenas prácticas
 
 - Usa el paquete `path` para compatibilidad multiplataforma.
 - Normaliza rutas antes de compararlas.
 
-## ⚠️ Errores comunes
+## Errores comunes
 
 - Concatenar rutas manualmente usando `+`.
 - No instalar el paquete `path` antes de usarlo.

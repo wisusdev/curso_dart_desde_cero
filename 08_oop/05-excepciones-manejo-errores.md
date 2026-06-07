@@ -1,16 +1,16 @@
 # 5. Excepciones y manejo de errores
 
-## 📚 Introducción
+## Introducción
 
 El manejo de errores es esencial para aplicaciones robustas. Dart usa excepciones para señalar errores y permite capturarlas y gestionarlas.
 
-## 📝 Explicación
+## Explicación
 
 - Usa `try`, `catch`, `finally` para manejar errores.
 - Puedes lanzar excepciones con `throw`.
 - Se pueden definir excepciones personalizadas.
 
-## 💻 Ejemplo práctico
+## Ejemplo práctico
 
 ```dart
 void main() {
@@ -43,7 +43,7 @@ void main() {
 }
 ```
 
-## 🏋️‍♂️ Ejercicios propuestos
+## ‍ Ejercicios propuestos
 
 1. Lanza una excepción si un número es negativo.
 2. Crea una excepción personalizada para un error de validación.
@@ -65,12 +65,12 @@ class ErrorValidacion implements Exception {
 }
 ```
 
-## ✅ Buenas prácticas
+## Buenas prácticas
 
 - Captura solo las excepciones que puedas manejar.
 - Usa excepciones personalizadas para casos específicos.
 
-## ⚠️ Errores comunes
+## Errores comunes
 
 - No manejar excepciones críticas.
 - Capturar todas las excepciones sin procesarlas.

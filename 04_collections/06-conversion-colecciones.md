@@ -1,15 +1,15 @@
 # 6. Conversión entre colecciones
 
-## 📚 Introducción
+## Introducción
 
 Convertir entre listas, mapas y sets es común en Dart y permite adaptar los datos a diferentes necesidades.
 
-## 📝 Explicación
+## Explicación
 
 - `toList()`, `toSet()`, `toString()` convierten entre tipos.
 - Se pueden crear mapas a partir de listas y viceversa.
 
-## 💻 Ejemplo práctico
+## Ejemplo práctico
 
 ```dart
 void main() {
@@ -37,7 +37,7 @@ void main() {
 }
 ```
 
-## 🏋️‍♂️ Ejercicios propuestos
+## ‍ Ejercicios propuestos
 
 1. Convierte una lista con elementos repetidos en un set.
 2. Crea un mapa donde las claves sean números y los valores sus cuadrados.
@@ -54,12 +54,12 @@ var nums = [2, 3, 4];
 var mapa = {for (var n in nums) n: n * n};
 ```
 
-## ✅ Buenas prácticas
+## Buenas prácticas
 
 - Convierte solo cuando sea necesario para evitar copias innecesarias.
 - Usa comprensiones de colecciones para crear nuevas estructuras.
 
-## ⚠️ Errores comunes
+## Errores comunes
 
 - Olvidar que los sets eliminan duplicados.
 - No tipar las colecciones al convertirlas.

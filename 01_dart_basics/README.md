@@ -1,18 +1,18 @@
 # Módulo 1: Dart Basics
 
-## 📚 Introducción
+## Introducción
 
-En este módulo aprenderás los fundamentos del lenguaje Dart, desde la sintaxis básica hasta la optimización y el rendimiento. Es la base para el resto del curso.
+En este módulo aprenderás los fundamentos del lenguaje Dart, desde la sintaxis básica hasta la optimización y el rendimiento. Es la base para el resto del curso. A partir de Dart 3.0 el null safety es obligatorio y el lenguaje incorpora records, pattern matching y class modifiers.
 
-## 🎯 Objetivos de Aprendizaje
+## Objetivos de Aprendizaje
 
 - Comprender la sintaxis y estructura básica de Dart
-- Usar operadores y variables
-- Controlar el flujo de ejecución
+- Usar operadores y variables con null safety
+- Controlar el flujo de ejecución con estructuras clásicas y con pattern matching
 - Organizar el código y gestionar dependencias
 - Optimizar y entender el funcionamiento interno de Dart
 
-## 📋 Contenido del Módulo
+## Contenido del Módulo
 
 1. [Sintaxis básica de Dart](./01-sintaxis-basica.md)
 2. [Operadores en Dart](./02-operadores.md)
@@ -27,10 +27,10 @@ En este módulo aprenderás los fundamentos del lenguaje Dart, desde la sintaxis
 11. [Garbage Collection en Dart](./11-garbage-collection.md)
 12. [Optimización y rendimiento](./12-optimizacion-rendimiento.md)
 
-## 🚀 Mini-proyecto
+## Mini-proyecto
 
 [Mini-proyecto del módulo](./mini-proyecto.md)
 
 ---
 
-**Siguiente módulo:** [Functions →](../02_functions/README.md)
+**Siguiente módulo:** [Functions](../02_functions/README.md)

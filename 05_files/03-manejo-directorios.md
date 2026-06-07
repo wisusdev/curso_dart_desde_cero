@@ -1,15 +1,15 @@
 # 3. Manejo de directorios
 
-## 📚 Introducción
+## Introducción
 
 Dart permite crear, listar y eliminar directorios usando la clase `Directory` de la librería `dart:io`.
 
-## 📝 Explicación
+## Explicación
 
 - Métodos principales: `create`, `list`, `delete`.
 - Se pueden crear directorios recursivamente.
 
-## 💻 Ejemplo práctico
+## Ejemplo práctico
 
 ```dart
 import 'dart:io';
@@ -38,7 +38,7 @@ void main() async {
 }
 ```
 
-## 🏋️‍♂️ Ejercicios propuestos
+## ‍ Ejercicios propuestos
 
 1. Crea un directorio y dentro de él un archivo de texto.
 2. Lista todos los archivos `.dart` de un directorio.
@@ -67,12 +67,12 @@ void main() async {
 }
 ```
 
-## ✅ Buenas prácticas
+## Buenas prácticas
 
 - Usa rutas relativas para portabilidad.
 - Elimina directorios solo si es necesario.
 
-## ⚠️ Errores comunes
+## Errores comunes
 
 - Eliminar directorios por error.
 - No manejar excepciones al crear/eliminar directorios.

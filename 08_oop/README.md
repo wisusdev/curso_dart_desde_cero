@@ -1,10 +1,10 @@
 # Módulo 8: Object Oriented Programming
 
-## 📚 Introducción
+## Introducción
 
 Este módulo cubre la programación orientada a objetos en Dart: clases, herencia, interfaces, excepciones, getters, setters, mixins y más. Es la base para el desarrollo de aplicaciones robustas y escalables.
 
-## 🎯 Objetivos de Aprendizaje
+## Objetivos de Aprendizaje
 
 - Definir y utilizar clases e instancias
 - Aplicar herencia, interfaces y clases abstractas
@@ -27,9 +27,9 @@ Este módulo cubre la programación orientada a objetos en Dart: clases, herenci
 
 ---
 
-[⬅️ Volver al índice principal](../README.md)
+[⬅ Volver al índice principal](../README.md)
 
-## 🚀 Mini-proyecto
+## Mini-proyecto
 
 [Mini-proyecto del módulo](./mini-proyecto.md)
 

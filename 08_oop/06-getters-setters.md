@@ -1,15 +1,15 @@
 # 6. Getters y setters
 
-## 📚 Introducción
+## Introducción
 
 Los getters y setters permiten controlar el acceso y la modificación de los atributos de una clase.
 
-## 📝 Explicación
+## Explicación
 
 - Un getter es un método que retorna el valor de un atributo.
 - Un setter es un método que asigna un valor, permitiendo validación o lógica adicional.
 
-## 💻 Ejemplo práctico
+## Ejemplo práctico
 
 ```dart
 class Rectangulo {
@@ -39,7 +39,7 @@ class Persona {
 }
 ```
 
-## 🏋️‍♂️ Ejercicios propuestos
+## ‍ Ejercicios propuestos
 
 1. Crea una clase con un getter que retorne el doble de un valor.
 2. Implementa un setter que solo acepte valores positivos.
@@ -64,12 +64,12 @@ class Positivo {
 }
 ```
 
-## ✅ Buenas prácticas
+## Buenas prácticas
 
 - Usa getters/setters para encapsular lógica de acceso.
 - Valida los datos en los setters.
 
-## ⚠️ Errores comunes
+## Errores comunes
 
 - No validar los valores en los setters.
 - Hacer públicos los atributos que deberían ser privados.

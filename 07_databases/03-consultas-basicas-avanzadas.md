@@ -1,15 +1,15 @@
 # 3. Consultas básicas y avanzadas
 
-## 📚 Introducción
+## Introducción
 
 Realizar consultas es la operación más común en bases de datos. Dart permite ejecutar consultas SQL y procesar los resultados.
 
-## 📝 Explicación
+## Explicación
 
 - Usa el método `query` para ejecutar sentencias SQL.
 - Los resultados se obtienen como listas o mapas.
 
-## 💻 Ejemplo práctico: consulta básica
+## Ejemplo práctico: consulta básica
 
 ```dart
 import 'package:postgres/postgres.dart';
@@ -45,7 +45,7 @@ void main() async {
 }
 ```
 
-## 🏋️‍♂️ Ejercicios propuestos
+## ‍ Ejercicios propuestos
 
 1. Realiza una consulta que devuelva solo los nombres de los usuarios.
 2. Realiza una consulta con filtro por ciudad.
@@ -60,12 +60,12 @@ await conn.query('SELECT nombre FROM usuarios');
 await conn.query('SELECT * FROM usuarios WHERE ciudad = @ciudad', substitutionValues: {'ciudad': 'Madrid'});
 ```
 
-## ✅ Buenas prácticas
+## Buenas prácticas
 
 - Usa parámetros en las consultas para evitar inyecciones SQL.
 - Procesa los resultados de forma segura.
 
-## ⚠️ Errores comunes
+## Errores comunes
 
 - No manejar excepciones al consultar.
 - Procesar resultados sin validar su estructura.

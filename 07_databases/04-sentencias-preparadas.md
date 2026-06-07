@@ -1,15 +1,15 @@
 # 4. Sentencias preparadas
 
-## 📚 Introducción
+## Introducción
 
 Las sentencias preparadas permiten ejecutar consultas SQL de forma segura y eficiente, evitando inyecciones y mejorando el rendimiento.
 
-## 📝 Explicación
+## Explicación
 
 - Usa parámetros en las consultas en vez de concatenar strings.
 - Los paquetes de bases de datos en Dart soportan sentencias preparadas.
 
-## 💻 Ejemplo práctico
+## Ejemplo práctico
 
 ```dart
 import 'package:postgres/postgres.dart';
@@ -30,7 +30,7 @@ await conn.query('UPDATE usuarios SET edad = @edad WHERE nombre = @nombre',
     substitutionValues: {'edad': 29, 'nombre': 'Luis'});
 ```
 
-## 🏋️‍♂️ Ejercicios propuestos
+## ‍ Ejercicios propuestos
 
 1. Inserta un usuario usando una sentencia preparada.
 2. Actualiza la ciudad de un usuario usando parámetros.
@@ -45,12 +45,12 @@ await conn.query('INSERT INTO usuarios (nombre, ciudad) VALUES (@nombre, @ciudad
 await conn.query('UPDATE usuarios SET ciudad = @ciudad WHERE nombre = @nombre', substitutionValues: {'ciudad': 'Barcelona', 'nombre': 'Ana'});
 ```
 
-## ✅ Buenas prácticas
+## Buenas prácticas
 
 - Usa siempre sentencias preparadas para datos externos.
 - Reutiliza sentencias para mejorar el rendimiento.
 
-## ⚠️ Errores comunes
+## Errores comunes
 
 - Concatenar strings en consultas SQL.
 - No cerrar la conexión tras ejecutar sentencias.

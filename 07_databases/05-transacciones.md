@@ -1,15 +1,15 @@
 # 5. Transacciones
 
-## 📚 Introducción
+## Introducción
 
 Las transacciones permiten agrupar varias operaciones en una sola unidad de trabajo, garantizando la integridad de los datos.
 
-## 📝 Explicación
+## Explicación
 
 - Una transacción puede ser confirmada (commit) o revertida (rollback).
 - Se usan para operaciones críticas como transferencias o actualizaciones múltiples.
 
-## 💻 Ejemplo práctico
+## Ejemplo práctico
 
 ```dart
 import 'package:postgres/postgres.dart';
@@ -40,7 +40,7 @@ await conn.transaction((ctx) async {
 });
 ```
 
-## 🏋️‍♂️ Ejercicios propuestos
+## ‍ Ejercicios propuestos
 
 1. Realiza dos inserciones en una transacción.
 2. Simula un error y haz rollback.
@@ -66,12 +66,12 @@ await conn.transaction((ctx) async {
 });
 ```
 
-## ✅ Buenas prácticas
+## Buenas prácticas
 
 - Usa transacciones para operaciones críticas.
 - Maneja errores y realiza rollback cuando sea necesario.
 
-## ⚠️ Errores comunes
+## Errores comunes
 
 - No confirmar o revertir la transacción.
 - Realizar operaciones críticas fuera de transacciones.

@@ -1,15 +1,15 @@
 # 6. Uso de ORM o librerías como drift
 
-## 📚 Introducción
+## Introducción
 
 Un ORM (Object-Relational Mapping) permite trabajar con bases de datos usando objetos en vez de SQL puro. Drift es un ORM popular para Dart y Flutter.
 
-## 📝 Explicación
+## Explicación
 
 - Drift permite definir tablas y consultas como clases y métodos.
 - Facilita la migración y el acceso a datos de forma tipada.
 
-## 💻 Ejemplo práctico: definición de tabla y consulta
+## Ejemplo práctico: definición de tabla y consulta
 
 ```dart
 import 'package:drift/drift.dart';
@@ -40,7 +40,7 @@ class MiDb extends _$MiDb {
 Stream<List<Usuario>> usuariosStream() => select(usuarios).watch();
 ```
 
-## 🏋️‍♂️ Ejercicios propuestos
+## ‍ Ejercicios propuestos
 
 1. Define una tabla de productos con id, nombre y precio usando drift.
 2. Inserta y consulta productos usando métodos del ORM.
@@ -60,12 +60,68 @@ Future insertarProducto(ProductosCompanion p) => into(productos).insert(p);
 Future<List<Producto>> obtenerProductos() => select(productos).get();
 ```
 
-## ✅ Buenas prácticas
+## Migraciones de esquema
 
-- Usa ORMs para proyectos grandes o con lógica compleja.
-- Define migraciones para cambios en la estructura.
+Cuando cambias la estructura de la base de datos, debes incrementar `schemaVersion` y definir la migración:
 
-## ⚠️ Errores comunes
+```dart
+@DriftDatabase(tables: [Usuarios, Productos])
+class MiDb extends _$MiDb {
+  MiDb(QueryExecutor e) : super(e);
 
-- No actualizar el esquema tras cambios en las tablas.
-- No manejar correctamente los streams en Flutter.
+  @override
+  int get schemaVersion => 2; // incrementar al cambiar tablas
+
+  @override
+  MigrationStrategy get migration => MigrationStrategy(
+    onUpgrade: (migrator, from, to) async {
+      if (from < 2) {
+        await migrator.addColumn(usuarios, usuarios.email);
+      }
+    },
+  );
+}
+```
+
+## Consultas con filtros y orden
+
+```dart
+// Consulta con filtro y orden
+Future<List<Usuario>> usuariosMayores(int edad) {
+  return (select(usuarios)
+        ..where((u) => u.edad.isBiggerThanValue(edad))
+        ..orderBy([(u) => OrderingTerm.asc(u.nombre)]))
+      .get();
+}
+```
+
+## Configuración moderna de la base de datos (Drift 2.x)
+
+```dart
+import 'package:drift/drift.dart';
+import 'package:drift/native.dart';
+import 'dart:io';
+import 'package:path_provider/path_provider.dart';
+import 'package:path/path.dart' as p;
+
+QueryExecutor _abrirConexion() {
+  return LazyDatabase(() async {
+    final dir = await getApplicationDocumentsDirectory();
+    final archivo = File(p.join(dir.path, 'mi_app.sqlite'));
+    return NativeDatabase(archivo);
+  });
+}
+```
+
+## Buenas prácticas
+
+- Usa ORMs para proyectos con múltiples tablas o lógica compleja.
+- Define siempre `MigrationStrategy` cuando cambies el esquema; nunca bajar `schemaVersion`.
+- Usa `watch()` en lugar de `get()` cuando necesites reactividad en Flutter.
+- Genera código (`build_runner build`) antes de compilar después de cambiar tablas.
+
+## Errores comunes
+
+- No actualizar `schemaVersion` tras cambios en las tablas (corrupción silenciosa de datos).
+- Olvidar ejecutar `dart run build_runner build` después de cambiar las definiciones de tabla.
+- No manejar correctamente el `Stream` de `watch()` (cancelar la suscripción al dispose).

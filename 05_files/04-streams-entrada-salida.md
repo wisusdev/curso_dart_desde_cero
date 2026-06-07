@@ -1,15 +1,15 @@
 # 4. Streams de entrada y salida
 
-## 📚 Introducción
+## Introducción
 
 Los streams permiten procesar datos de entrada y salida de manera asíncrona y eficiente, especialmente útil para archivos grandes o flujos continuos.
 
-## 📝 Explicación
+## Explicación
 
 - Usa `openRead` y `openWrite` de la clase `File` para trabajar con streams.
 - Los streams pueden ser escuchados con `listen`.
 
-## 💻 Ejemplo práctico
+## Ejemplo práctico
 
 ```dart
 import 'dart:io';
@@ -36,7 +36,7 @@ void main() async {
 }
 ```
 
-## 🏋️‍♂️ Ejercicios propuestos
+## ‍ Ejercicios propuestos
 
 1. Lee un archivo línea por línea usando streams.
 2. Escribe varias líneas en un archivo usando un sink.
@@ -67,12 +67,12 @@ void main() async {
 }
 ```
 
-## ✅ Buenas prácticas
+## Buenas prácticas
 
 - Usa streams para archivos grandes o flujos continuos.
 - Cierra siempre los sinks después de escribir.
 
-## ⚠️ Errores comunes
+## Errores comunes
 
 - No cerrar el sink después de escribir.
 - No manejar errores en streams.

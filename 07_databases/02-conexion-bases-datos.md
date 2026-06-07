@@ -1,15 +1,15 @@
 # 2. Conexión a bases de datos con Dart
 
-## 📚 Introducción
+## Introducción
 
 Dart puede conectarse a bases de datos como PostgreSQL, MySQL y SQLite usando paquetes externos.
 
-## 📝 Explicación
+## Explicación
 
 - Usa el paquete `postgres` para PostgreSQL, `mysql1` para MySQL y `sqlite3` para SQLite.
 - La conexión requiere host, puerto, usuario, contraseña y base de datos.
 
-## 💻 Ejemplo práctico: PostgreSQL
+## Ejemplo práctico: PostgreSQL
 
 ```dart
 import 'package:postgres/postgres.dart';
@@ -32,7 +32,7 @@ void main() {
 }
 ```
 
-## 🏋️‍♂️ Ejercicios propuestos
+## ‍ Ejercicios propuestos
 
 1. Conéctate a una base de datos MySQL usando el paquete `mysql1`.
 2. Abre una base de datos SQLite y crea una tabla.
@@ -63,12 +63,12 @@ void main() {
 }
 ```
 
-## ✅ Buenas prácticas
+## Buenas prácticas
 
 - Cierra siempre la conexión después de usarla.
 - Usa variables de entorno para credenciales.
 
-## ⚠️ Errores comunes
+## Errores comunes
 
 - Dejar conexiones abiertas.
 - Exponer credenciales en el código fuente.

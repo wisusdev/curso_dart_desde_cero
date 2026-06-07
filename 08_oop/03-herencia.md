@@ -1,15 +1,15 @@
 # 3. Herencia
 
-## 📚 Introducción
+## Introducción
 
 La herencia permite crear nuevas clases basadas en otras, reutilizando y extendiendo su funcionalidad.
 
-## 📝 Explicación
+## Explicación
 
 - Se usa la palabra clave `extends` para heredar de una clase base.
 - Las subclases pueden sobrescribir métodos y acceder a los de la superclase con `super`.
 
-## 💻 Ejemplo práctico
+## Ejemplo práctico
 
 ```dart
 class Animal {
@@ -45,7 +45,7 @@ void main() {
 }
 ```
 
-## 🏋️‍♂️ Ejercicios propuestos
+## ‍ Ejercicios propuestos
 
 1. Crea una clase base `Vehiculo` y una subclase `Coche` que sobrescriba un método.
 2. Usa `super` para llamar al método de la clase base.
@@ -66,12 +66,12 @@ class Coche extends Vehiculo {
 }
 ```
 
-## ✅ Buenas prácticas
+## Buenas prácticas
 
 - Usa herencia solo cuando haya una relación "es-un".
 - Prefiere composición sobre herencia excesiva.
 
-## ⚠️ Errores comunes
+## Errores comunes
 
 - Sobrescribir métodos sin llamar a `super` cuando es necesario.
 - Abusar de la herencia en vez de usar mixins o composición.

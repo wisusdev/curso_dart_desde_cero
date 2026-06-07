@@ -1,17 +1,17 @@
 # 4. Manejo seguro de contraseñas y datos sensibles
 
-## 📚 Introducción
+## Introducción
 
 El manejo seguro de contraseñas y datos sensibles es clave para proteger la privacidad y la integridad de los usuarios.
 
-## 📝 Explicación
+## Explicación
 
 - Nunca almacenes contraseñas en texto plano.
 - Usa funciones hash seguras (ej. SHA-256, bcrypt).
 - No muestres contraseñas en logs ni mensajes de error.
 - Usa variables de entorno para datos sensibles.
 
-## 💻 Ejemplo práctico
+## Ejemplo práctico
 
 ```dart
 import 'dart:convert';
@@ -42,7 +42,7 @@ void main() {
 }
 ```
 
-## 🏋️‍♂️ Ejercicios propuestos
+## ‍ Ejercicios propuestos
 
 1. Hashea una contraseña usando SHA-256.
 2. Lee una variable de entorno y muestra su valor.
@@ -61,12 +61,12 @@ import 'dart:io';
 print(Platform.environment['HOME']);
 ```
 
-## ✅ Buenas prácticas
+## Buenas prácticas
 
 - Usa hash y salt para contraseñas.
 - Protege las variables de entorno y archivos de configuración.
 
-## ⚠️ Errores comunes
+## Errores comunes
 
 - Almacenar contraseñas en texto plano.
 - Exponer datos sensibles en el código fuente.

@@ -1,15 +1,15 @@
 # 2. Escritura de archivos en Dart
 
-## 📚 Introducción
+## Introducción
 
 Escribir archivos permite guardar información generada por el programa. Dart facilita la escritura de archivos de texto y binarios usando la librería `dart:io`.
 
-## 📝 Explicación
+## Explicación
 
 - Usa la clase `File` y métodos como `writeAsString`, `writeAsBytes`.
 - Puedes sobrescribir o agregar contenido usando el parámetro `mode`.
 
-## 💻 Ejemplo práctico
+## Ejemplo práctico
 
 ```dart
 import 'dart:io';
@@ -34,7 +34,7 @@ void main() async {
 }
 ```
 
-## 🏋️‍♂️ Ejercicios propuestos
+## ‍ Ejercicios propuestos
 
 1. Escribe una lista de nombres en un archivo, cada uno en una línea.
 2. Agrega texto a un archivo existente sin sobrescribirlo.
@@ -58,12 +58,12 @@ void main() async {
 }
 ```
 
-## ✅ Buenas prácticas
+## Buenas prácticas
 
 - Usa `FileMode.append` para no sobrescribir archivos.
 - Maneja errores al escribir archivos.
 
-## ⚠️ Errores comunes
+## Errores comunes
 
 - Sobrescribir archivos por error.
 - No cerrar archivos en operaciones complejas.

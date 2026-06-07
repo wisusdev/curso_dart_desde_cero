@@ -1,32 +1,86 @@
 # 4. Variables en Dart
 
-## 📚 Introducción
+## Introducción
 
-Las variables almacenan datos en memoria. Dart es fuertemente tipado, pero permite inferencia de tipos.
+Las variables almacenan datos en memoria. Dart es fuertemente tipado y desde Dart 3.0 el null safety es obligatorio: todas las variables son no nulables por defecto. El lenguaje también introduce el modificador `late` para inicialización diferida.
 
-## 📝 Explicación
+## Explicación
 
 - Declaración explícita: `int edad = 30;`
-- Inferencia de tipo: `var nombre = 'Ana';`
+- Inferencia de tipo: `var nombre = 'Ana';` (el tipo se infiere como `String`)
+- Variables nulables: `String? ciudad;` (pueden ser null)
 - Variables finales: `final` (asignación única en tiempo de ejecución)
 - Constantes: `const` (asignación única en tiempo de compilación)
+- Variables tardías: `late` (inicialización diferida, garantizas que tendrá valor antes de usarse)
+- Variables `dynamic`: sin tipo estático (evitar su uso)
 
-## 💻 Ejemplo práctico
+### Tipos primitivos
+
+| Tipo | Descripción | Ejemplo |
+|------|-------------|---------|
+| `int` | Entero | `int x = 42;` |
+| `double` | Flotante | `double pi = 3.14;` |
+| `bool` | Booleano | `bool activo = true;` |
+| `String` | Cadena de texto | `String s = 'hola';` |
+| `num` | Entero o flotante | `num n = 5;` |
+
+## Ejemplo práctico
 
 ```dart
 void main() {
   int edad = 25;
-  var nombre = 'Luis';
+  var nombre = 'Luis'; // inferido como String
   final double pi = 3.1416;
   const int diasSemana = 7;
-  print('$nombre tiene $edad años');
+  String? apodo; // puede ser null
+
+  print('$nombre tiene $edad anos');
+  print('Pi: $pi, Dias: $diasSemana, Apodo: ${apodo ?? 'sin apodo'}');
 }
 ```
 
-## 🏋️‍♂️ Ejercicios propuestos
+## Ejemplo avanzado: late y null safety
+
+```dart
+class Config {
+  // late indica que se inicializara antes de usarse
+  late String apiUrl;
+
+  void init(String url) {
+    apiUrl = url;
+  }
+}
+
+void main() {
+  var config = Config();
+  config.init('https://api.ejemplo.com');
+  print(config.apiUrl);
+}
+```
+
+## Ejemplo avanzado: records como variables (Dart 3.0)
+
+```dart
+void main() {
+  // Record posicional
+  var punto = (10, 20);
+  print('x=${punto.$1}, y=${punto.$2}');
+
+  // Record nombrado
+  var persona = (nombre: 'Ana', edad: 30);
+  print('${persona.nombre} tiene ${persona.edad} anos');
+
+  // Desestructuracion con pattern
+  var (x, y) = (3, 4);
+  print('x=$x, y=$y');
+}
+```
+
+## Ejercicios propuestos
 
 1. Declara una variable para tu ciudad y otra para tu país.
 2. Usa `final` y `const` para definir el valor de pi y el número de meses del año.
+3. Declara una variable `late` en una clase y asígnala en un método.
 
 ### Soluciones
 
@@ -34,8 +88,8 @@ void main() {
 // Ejercicio 1
 void main() {
   var ciudad = 'Madrid';
-  var pais = 'España';
-  print('Ciudad: $ciudad, País: $pais');
+  var pais = 'Espana';
+  print('Ciudad: $ciudad, Pais: $pais');
 }
 
 // Ejercicio 2
@@ -44,14 +98,30 @@ void main() {
   const int meses = 12;
   print('Pi: $pi, Meses: $meses');
 }
+
+// Ejercicio 3
+class Servicio {
+  late String token;
+  void autenticar(String t) => token = t;
+}
+void main() {
+  var s = Servicio();
+  s.autenticar('abc123');
+  print(s.token);
+}
 ```
 
-## ✅ Buenas prácticas
+## Buenas prácticas
 
-- Usa nombres descriptivos y en minúscula para variables.
+- Usa nombres descriptivos y en camelCase para variables.
 - Prefiere `final` y `const` para valores que no cambian.
+- Usa tipos nulables (`?`) solo cuando el valor realmente puede ser null.
+- Evita `dynamic` porque elimina las ventajas del sistema de tipos.
+- Usa `late` con cuidado: lanzará `LateInitializationError` si se accede antes de inicializar.
 
-## ⚠️ Errores comunes
+## Errores comunes
 
 - Intentar modificar una variable `final` o `const`.
-- Declarar variables sin inicializarlas.
+- Acceder a una variable `late` antes de asignarle un valor.
+- Usar `dynamic` de forma innecesaria perdiendo seguridad de tipos.
+- Asumir que `var` en Dart es como `var` en JavaScript: una vez inferido el tipo, no puede cambiar.

@@ -1,15 +1,15 @@
 # 8. Sobrecarga de operadores
 
-## 📚 Introducción
+## Introducción
 
 Dart permite sobrecargar operadores para personalizar el comportamiento de las clases al usar operadores como `+`, `-`, `==`, etc.
 
-## 📝 Explicación
+## Explicación
 
 - Se sobrecargan implementando métodos especiales como `operator +`.
 - Permite operaciones intuitivas entre objetos personalizados.
 
-## 💻 Ejemplo práctico
+## Ejemplo práctico
 
 ```dart
 class Vector {
@@ -41,7 +41,7 @@ class Punto {
 }
 ```
 
-## 🏋️‍♂️ Ejercicios propuestos
+## ‍ Ejercicios propuestos
 
 1. Sobrecarga el operador `*` para una clase `Escalar` que multiplique un valor.
 2. Implementa el operador `==` para comparar dos objetos por un atributo.
@@ -67,12 +67,12 @@ class Persona {
 }
 ```
 
-## ✅ Buenas prácticas
+## Buenas prácticas
 
 - Sobrecarga solo los operadores necesarios.
 - Mantén la semántica esperada de los operadores.
 
-## ⚠️ Errores comunes
+## Errores comunes
 
 - No implementar `hashCode` junto con `==`.
 - Sobrecargar operadores de forma confusa.

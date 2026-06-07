@@ -1,15 +1,15 @@
 # 5. Métodos y funciones de colecciones
 
-## 📚 Introducción
+## Introducción
 
 Dart provee métodos y funciones muy potentes para trabajar con colecciones, permitiendo transformaciones, búsquedas y filtrados eficientes.
 
-## 📝 Explicación
+## Explicación
 
 - Métodos comunes: `map`, `where`, `reduce`, `fold`, `any`, `every`, `expand`, `toList`, `toSet`.
 - Permiten aplicar funciones a los elementos y obtener nuevos resultados.
 
-## 💻 Ejemplo práctico
+## Ejemplo práctico
 
 ```dart
 void main() {
@@ -39,7 +39,7 @@ void main() {
 }
 ```
 
-## 🏋️‍♂️ Ejercicios propuestos
+## ‍ Ejercicios propuestos
 
 1. Usa `map` para convertir una lista de números a sus cuadrados.
 2. Usa `any` para verificar si una lista contiene un número mayor a 10.
@@ -55,12 +55,12 @@ var cuadrados = nums.map((n) => n * n).toList();
 print(nums.any((n) => n > 10));
 ```
 
-## ✅ Buenas prácticas
+## Buenas prácticas
 
 - Encadena métodos para operaciones complejas.
 - Usa funciones puras para transformaciones.
 
-## ⚠️ Errores comunes
+## Errores comunes
 
 - Olvidar convertir el resultado a lista o set.
 - Usar métodos destructivos sin querer.

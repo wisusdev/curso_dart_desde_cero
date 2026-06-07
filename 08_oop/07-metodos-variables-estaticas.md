@@ -1,15 +1,15 @@
 # 7. Métodos estáticos y variables estáticas
 
-## 📚 Introducción
+## Introducción
 
 Los métodos y variables estáticas pertenecen a la clase y no a las instancias. Son útiles para utilidades y valores compartidos.
 
-## 📝 Explicación
+## Explicación
 
 - Se declaran con la palabra clave `static`.
 - Se accede a ellos usando el nombre de la clase.
 
-## 💻 Ejemplo práctico
+## Ejemplo práctico
 
 ```dart
 class Matematica {
@@ -40,7 +40,7 @@ void main() {
 }
 ```
 
-## 🏋️‍♂️ Ejercicios propuestos
+## ‍ Ejercicios propuestos
 
 1. Crea una clase con una variable estática que cuente cuántas instancias se han creado.
 2. Implementa un método estático que convierta grados a radianes.
@@ -60,12 +60,12 @@ class Angulo {
 }
 ```
 
-## ✅ Buenas prácticas
+## Buenas prácticas
 
 - Usa métodos estáticos para utilidades generales.
 - Limita el uso de variables estáticas para evitar dependencias globales.
 
-## ⚠️ Errores comunes
+## Errores comunes
 
 - Acceder a variables estáticas desde instancias.
 - Abusar de lo estático en vez de usar instancias.
