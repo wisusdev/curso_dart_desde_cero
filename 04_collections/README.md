@@ -2,7 +2,7 @@
 
 ## Introducción
 
-Este módulo te permitirá dominar el uso de colecciones en Dart: listas, mapas y sets. Aprenderás a iterar, transformar y convertir colecciones, así como las características modernas de Dart 3.x: spread operator, collection if/for, e `Iterable.indexed`.
+Este módulo te permitirá dominar el uso de colecciones en Dart: listas, mapas y sets. Aprenderás a iterar, transformar y convertir colecciones, así como las características modernas de Dart 3.x: spread operator, collection if/for, `Iterable.indexed`, y null-aware elements (Dart 3.7).
 
 ## Objetivos de Aprendizaje
 
@@ -13,6 +13,7 @@ Este módulo te permitirá dominar el uso de colecciones en Dart: listas, mapas 
 - Utilizar métodos y funciones útiles de colecciones
 - Convertir entre diferentes tipos de colecciones
 - Usar records como elementos de colecciones
+- Aprovechar null-aware elements (`?elem`, `...?lista`) para omitir nulos
 
 ## Contenido del Módulo
 

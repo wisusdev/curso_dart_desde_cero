@@ -70,20 +70,50 @@ dart pub upgrade
 dart pub outdated
 ```
 
-## Guia de migracion a Dart 3
+## Guia de novedades por version
 
-Los cambios principales en Dart 3.0 respecto a versiones anteriores:
+### Dart 3.0 (mayo 2023)
 
 - **Null safety obligatorio**: ya no es opt-in; todo el codigo debe ser null-safe.
 - **Records**: nuevos tipos de datos inmutables anonimos. Ej: `(String, int)` o `({String nombre, int edad})`.
 - **Patterns y destructuring**: `switch`, `if-case`, `for-in` con destructuring de records, listas y mapas.
 - **Sealed classes**: jerarquias cerradas para exhaustividad en pattern matching.
 - **Class modifiers**: `final class`, `interface class`, `base class`, `mixin class`.
-- **Dart 3 requiere SDK >= 3.0.0** en el `pubspec.yaml`:
+
+### Dart 3.3 (feb 2024)
+
+- **Extension types**: wrappers de costo cero sobre tipos existentes.
+- **`Iterable.indexed`**: iteracion con indice sin contador manual.
+
+### Dart 3.5 (ago 2024)
+
+- **Pub workspaces**: soporte nativo para monorepos con un `pubspec.lock` compartido.
+- **`dart:js_interop` mejorado**: interop estatico con JavaScript en compilaciones web.
+
+### Dart 3.6 (nov 2024)
+
+- **Digit separators**: `1_000_000` para mejorar legibilidad de literales numericos.
+
+### Dart 3.7 (feb 2025)
+
+- **Wildcard variables**: multiples `_` en el mismo ambito; `_` ya no es un identificador valido.
+- **Null-aware elements**: `[?elemento, ...?lista]` para omitir valores nulos en colecciones.
+
+### Dart 3.12 (mayo 2026)
+
+Para consultar las novedades exactas de cada version intermedia (3.8–3.12):
+
+```bash
+dart --version
+```
+
+Visita [dart.dev/resources/whats-new](https://dart.dev/resources/whats-new) para el changelog completo.
+
+**SDK minimo recomendado en proyectos nuevos:**
 
 ```yaml
 environment:
-  sdk: '>=3.0.0 <4.0.0'
+  sdk: '>=3.12.0 <4.0.0'
 ```
 
 ## Ejemplo: DartPad para pruebas rapidas

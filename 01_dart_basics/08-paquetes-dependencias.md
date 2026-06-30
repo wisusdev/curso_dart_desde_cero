@@ -20,21 +20,23 @@ Dart gestiona dependencias y paquetes mediante el archivo `pubspec.yaml` y la he
 
 ## Ejemplo práctico
 
-**pubspec.yaml**
+### pubspec.yaml
+
 ```yaml
 name: ejemplo_paquete
 description: Ejemplo de proyecto Dart
 version: 1.0.0
 environment:
-  sdk: '>=3.0.0 <4.0.0'
+  sdk: '>=3.12.0 <4.0.0'
 dependencies:
   http: ^1.2.0
 dev_dependencies:
   test: ^1.24.0
-  lints: ^3.0.0
+  lints: ^4.0.0
 ```
 
-**main.dart**
+### main.dart
+
 ```dart
 import 'package:http/http.dart' as http;
 
@@ -68,6 +70,53 @@ dart pub remove http  # elimina una dependencia
 dart pub publish      # publica el paquete en pub.dev
 ```
 
+## Pub workspaces (Dart 3.5)
+
+Los workspaces permiten gestionar múltiples paquetes Dart relacionados en un mismo repositorio, compartiendo la resolución de dependencias y el `pubspec.lock`:
+
+```text
+mi_proyecto/
+  pubspec.yaml          # root del workspace
+  packages/
+    core/
+      pubspec.yaml
+    api/
+      pubspec.yaml
+    cli/
+      pubspec.yaml
+```
+
+### pubspec.yaml (root)
+
+```yaml
+name: mi_workspace
+environment:
+  sdk: '>=3.12.0 <4.0.0'
+workspace:
+  - packages/core
+  - packages/api
+  - packages/cli
+```
+
+### packages/api/pubspec.yaml
+
+```yaml
+name: api
+environment:
+  sdk: '>=3.12.0 <4.0.0'
+dependencies:
+  core:
+    workspace: true   # referencia local al paquete del workspace
+  http: ^1.2.0
+```
+
+```bash
+# Desde la raíz del workspace, instala todo en un paso
+dart pub get
+```
+
+Los workspaces son ideales para monorepos: un solo `dart pub get` resuelve las dependencias de todos los paquetes y garantiza que usan versiones compatibles entre sí.
+
 ## Ejercicios propuestos
 
 1. Agrega la dependencia `path` a tu proyecto y úsala para unir dos rutas.
@@ -75,14 +124,16 @@ dart pub publish      # publica el paquete en pub.dev
 
 ### Soluciones
 
-**pubspec.yaml**
+`pubspec.yaml`
+
 ```yaml
 dependencies:
   path: ^1.9.0
   intl: ^0.19.0
 ```
 
-**main.dart**
+`main.dart`
+
 ```dart
 import 'package:path/path.dart' as p;
 import 'package:intl/intl.dart';

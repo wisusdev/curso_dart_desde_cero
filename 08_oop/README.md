@@ -2,7 +2,7 @@
 
 ## Introducción
 
-Este módulo cubre la programación orientada a objetos en Dart: clases, herencia, interfaces, excepciones, getters, setters, mixins y más. Es la base para el desarrollo de aplicaciones robustas y escalables.
+Este módulo cubre la programación orientada a objetos en Dart: clases, herencia, interfaces, excepciones, getters, setters, mixins, extension types y más. Es la base para el desarrollo de aplicaciones robustas y escalables.
 
 ## Objetivos de Aprendizaje
 
@@ -11,6 +11,7 @@ Este módulo cubre la programación orientada a objetos en Dart: clases, herenci
 - Manejar excepciones y errores
 - Usar getters, setters, métodos y variables estáticas
 - Implementar mixins y generadores
+- Crear wrappers de costo cero con extension types (Dart 3.3+)
 
 ## Contenido del módulo
 
@@ -24,6 +25,7 @@ Este módulo cubre la programación orientada a objetos en Dart: clases, herenci
 8. [Sobrecarga de operadores](08-sobrecarga-operadores.md)
 9. [Mixins y with](09-mixins-with.md)
 10. [Generadores (sync* y async*)](10-generadores-sync-async.md)
+11. [Extension Types (Dart 3.3+)](11-extension-types.md)
 
 ---
 

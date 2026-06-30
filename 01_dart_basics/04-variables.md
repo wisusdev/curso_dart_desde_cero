@@ -76,6 +76,55 @@ void main() {
 }
 ```
 
+## Digit separators (Dart 3.6)
+
+El guion bajo `_` puede usarse como separador visual en literales numéricos para mejorar la legibilidad. No afecta el valor:
+
+```dart
+void main() {
+  // Enteros
+  var millon = 1_000_000;
+  var millones = 1_500_000_000;
+
+  // Hexadecimal
+  var colorRojo = 0xFF_00_00;
+
+  // Binario
+  var mascara = 0b1111_0000;
+
+  // Flotantes
+  var gravedad = 9.807_000;
+
+  print(millon);   // 1000000
+  print(colorRojo); // 16711680
+  print(mascara);  // 240
+}
+```
+
+## Wildcard variables `_` (Dart 3.7)
+
+A partir de Dart 3.7, `_` es una variable especial de descarte: puede aparecer múltiples veces en el mismo ámbito sin conflicto de nombres, y su valor no es accesible. Es útil para ignorar partes de un patrón o un valor de retorno:
+
+```dart
+void main() {
+  // Descartar un elemento de un record (pattern)
+  var (_, segundo, _) = (1, 2, 3);
+  print(segundo); // 2
+
+  // Descartar el resultado de una expresión
+  var _ = calcularAlgo(); // indica intención explícita de ignorar el resultado
+
+  // Iterar sin usar el valor
+  for (var _ in List.generate(3, (i) => i)) {
+    print('tick');
+  }
+}
+
+int calcularAlgo() => 42;
+```
+
+> Antes de Dart 3.7, declarar `_` dos veces en el mismo ámbito era un error de compilación. Ahora es un patrón válido y semánticamente claro.
+
 ## Ejercicios propuestos
 
 1. Declara una variable para tu ciudad y otra para tu país.

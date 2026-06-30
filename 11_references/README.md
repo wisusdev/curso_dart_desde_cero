@@ -20,4 +20,4 @@ Este modulo recopila la documentacion oficial, guias recomendadas, buenas practi
 
 ---
 
-**Proyecto final:** [Proyecto Final](../proyecto_final/README.md)
+**Siguiente módulo:** [Dart en el Backend](../12_dart_backend/README.md)

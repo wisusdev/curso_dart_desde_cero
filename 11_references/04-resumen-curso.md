@@ -2,7 +2,7 @@
 
 ## Resumen general
 
-Este curso cubrió desde los fundamentos de Dart hasta temas avanzados como bases de datos, seguridad, web y buenas practicas, con enfasis en las caracteristicas de Dart 3.x. A continuacion, un repaso de los modulos:
+Este curso cubrió desde los fundamentos de Dart hasta temas avanzados como bases de datos, seguridad, web y buenas practicas, con enfasis en las caracteristicas de Dart 3.x hasta la version 3.12 (junio 2026). A continuacion, un repaso de los modulos:
 
 1. **Fundamentos de Dart:** Sintaxis, variables, tipos de datos, operadores. Null safety, `late`, `final`, `const`. Records y pattern matching introducidos en Dart 3.
 2. **Funciones:** Declaracion, parametros nombrados y opcionales, funciones anonimas y de alto orden. Closures, `Function` type, `typedef`.
@@ -15,6 +15,70 @@ Este curso cubrió desde los fundamentos de Dart hasta temas avanzados como base
 9. **Formato de datos:** `jsonEncode`/`jsonDecode` de `dart:convert`. `json_serializable` y `freezed` para codegen. Records para datos estructurados. `DateTime`, `Duration`, `intl`. Paquete `xml`.
 10. **Web y redes:** `package:http` 1.x con `Client` y `BaseClient`. Pattern matching en manejo de errores HTTP. Reintentos con backoff exponencial. `Isolate.run` para peticiones pesadas. `web_socket_channel` para WebSockets. Sesiones, cookies, headers y autenticacion.
 11. **Referencias:** Documentacion oficial, Effective Dart, Very Good Ventures style guide. Herramientas: `dart format`, `dart analyze`, `dart fix`. DartPad, pub.dev.
+12. **Dart en el Backend:** Shelf (framework HTTP oficial) y shelf_router. Middleware: logging, CORS, autenticacion. API REST completa con capas handler/service/repository. JWT, bcrypt, seguridad avanzada, CRUD profesional. ORM con Drift + PostgreSQL y Stormberry. Testing unitario, de handler y de integracion. Dart Frog: routing por sistema de archivos y providers. Compilacion AOT con `dart compile exe`. Docker multi-stage y despliegue en Fly.io, Railway y Cloud Run.
+13. **Dart en la Web con Jaspr:** Framework web nativo Dart con SSR e hidratacion. Componentes StatelessComponent y StatefulComponent. HTML DSL. Routing con jaspr_router. Formularios, datos asincronos y estilos CSS. Compartir modelos entre backend y frontend con pub workspace. dart:js_interop para localStorage. Proyecto full-stack: autenticacion JWT + CRUD de tareas consumiendo la API Shelf desde Jaspr.
+
+## Novedades de Dart 3.5 – 3.12 incorporadas en el curso
+
+### Digit separators (Dart 3.6)
+
+```dart
+var millon = 1_000_000;
+var hex    = 0xFF_EC_D0_8B;
+var bin    = 0b1111_0000;
+```
+
+### Wildcard variables (Dart 3.7)
+
+```dart
+// Multiples _ en el mismo ambito (antes error de compilacion)
+var (_, segundo, _) = ('ignorado', 2, 'ignorado');
+print(segundo); // 2
+
+// Descartar explicitamente un valor de retorno
+var _ = operacionConEfectosColaterales();
+```
+
+### Null-aware elements en colecciones (Dart 3.7)
+
+```dart
+String? apodo; // null
+var etiquetas = ['usuario', ?apodo, 'activo']; // apodo se omite
+print(etiquetas); // [usuario, activo]
+
+List<int>? extras;
+var nums = [1, 2, ...?extras, 3]; // extras se omite (ya existia)
+```
+
+### Pub workspaces (Dart 3.5)
+
+```yaml
+# pubspec.yaml raiz del monorepo
+name: mi_workspace
+environment:
+  sdk: '>=3.12.0 <4.0.0'
+workspace:
+  - packages/core
+  - packages/api
+```
+
+### Extension types (Dart 3.3+)
+
+```dart
+extension type Euros(double value) {
+  @override
+  String toString() => '${value.toStringAsFixed(2)} EUR';
+}
+
+extension type Dolares(double value) {
+  Euros toEuros() => Euros(value * 0.92);
+}
+
+void main() {
+  var precio = Dolares(100.0);
+  print(precio.toEuros()); // 92.00 EUR
+}
+```
 
 ## Caracteristicas clave de Dart 3.x
 
@@ -84,15 +148,19 @@ nullable?.toUpperCase();  // no se ejecuta si es null
 |---------------------------|------------------------------------------------|
 | `http: ^1.2.0`            | Peticiones HTTP                                |
 | `web_socket_channel`      | WebSockets multiplataforma                     |
-| `intl`                    | Internacionalizacion y fechas                  |
+| `intl: ^0.20.0`           | Internacionalizacion y fechas                  |
 | `xml`                     | Parseo y creacion de XML                       |
 | `json_serializable`       | Codegen para fromJson/toJson                   |
 | `freezed`                 | Clases inmutables con union types              |
-| `test`                    | Pruebas unitarias                              |
+| `test: ^1.25.0`           | Pruebas unitarias                              |
 | `mocktail`                | Mocking en pruebas                             |
 | `very_good_analysis`      | Reglas de linting estrictas                    |
+| `lints: ^4.0.0`           | Reglas de linting oficiales de Dart            |
 | `drift`                   | ORM para SQLite                                |
 | `crypto`                  | Hashing (SHA, MD5)                             |
+| `shelf: ^1.4.2`           | Framework HTTP oficial                         |
+| `shelf_router: ^1.1.4`    | Routing declarativo para Shelf                 |
+| `dart_frog`               | Meta-framework REST sobre Shelf (VGV)          |
 
 ## Consejos finales
 

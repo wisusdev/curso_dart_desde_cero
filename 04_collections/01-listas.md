@@ -62,6 +62,46 @@ void main() {
 }
 ```
 
+## Null-aware elements en colecciones (Dart 3.7)
+
+A partir de Dart 3.7 puedes usar `?` como prefijo de un elemento o spread para omitirlo automáticamente cuando es `null`. Antes había que usar operadores ternarios o `if` dentro del literal:
+
+```dart
+void main() {
+  String? apodo; // null
+  String nombre = 'Ana';
+
+  // Elemento null-aware: ?apodo se omite si es null
+  var etiquetas = [nombre, ?apodo, 'usuario'];
+  print(etiquetas); // [Ana, usuario]
+
+  // Spread null-aware ya existía (...?), ahora también hay elemento ?
+  List<int>? extras; // null
+  var numeros = [1, 2, ...?extras, 3];
+  print(numeros); // [1, 2, 3]
+
+  // Combinación: elemento individual y spread
+  int? bonus;
+  List<int>? adicionales = [10, 20];
+  var puntos = [100, ?bonus, ...?adicionales];
+  print(puntos); // [100, 10, 20]
+}
+```
+
+Comparación con el estilo anterior (Dart 3.6 y anteriores):
+
+```dart
+// Antes: requería collection-if
+var etiquetas = [
+  nombre,
+  if (apodo != null) apodo!,
+  'usuario',
+];
+
+// Ahora (Dart 3.7): más conciso
+var etiquetas2 = [nombre, ?apodo, 'usuario'];
+```
+
 ## Ejemplo avanzado: records como elementos
 
 ```dart
